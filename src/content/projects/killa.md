@@ -304,6 +304,46 @@ public bool IsHiddenEndingConditionMet()
 
 </details>
 
+### 2-3. UI · 아이템 시스템
+
+가방 UI(메뉴·인벤토리·수첩·지도·파우치)와 아이템·알림을 **데이터로 정의하고, 이벤트로 갱신**하는 구조로 만들었습니다.
+
+- **아이템 = ScriptableObject** — 스택·해금 기능·사용 규칙(씬 + 스토리 단계, 여러 규칙은 OR)을 에셋에서 지정. ID는 정규화하고 중복은 로드 시 경고. 대화 분기는 `HasInventoryItem("key")` 같은 Lua 조건으로 같은 데이터를 바로 읽음
+- **이벤트 기반 갱신** — 매니저는 수량 변경 이벤트만 발행하고, uGUI 슬롯이 구독해 다시 그림
+- **대화 ↔ 인벤토리 연동** — 대화 중 아이템 제출 결과를 대화 변수로 돌려줌. 가방을 열 수 없거나 QA 스킵 중이면 취소·통과로 처리해 대화 진행이 멈추지 않음 (예전엔 열기에 실패하면 Tab 입력이 영구히 잠기던 문제를 수정)
+- **알림 큐** — 아이템·저장 알림은 즉시, 퀘스트 알림은 대화가 끝난 뒤 재생. 코루틴 하나가 두 큐를 처리해 알림이 겹치지 않음
+- **연출 중 입력 잠금** — 화면 전환 Spine 연출과 수첩 책장 넘김 중에는 입력을 잠그고, 레이캐스터 제어는 가방 매니저 한 곳에서만 함. 다른 시스템은 잠금을 요청만 해서 연타·전환 중 입력으로 화면이 꼬이지 않음
+
+<details class="code-fold">
+<summary>코드 보기 — InventoryManager.CanUseItem</summary>
+
+```csharp
+/// 아이템이 (scene, step) 상황에서 사용 가능한지 판정.
+/// 규칙이 하나도 없으면 어디서든 사용 가능. 여러 규칙은 OR.
+public bool CanUseItem(InventoryItem item, string scene, string step)
+{
+    if (item == null) return false;
+    var rules = item.usageRules;
+    if (rules == null || rules.Count == 0) return true;
+
+    foreach (var rule in rules)
+    {
+        if (rule == null) continue;
+        // scene 비어 있으면 모든 씬 허용
+        bool sceneOk = string.IsNullOrEmpty(rule.scene)
+                       || string.Equals(rule.scene, scene, StringComparison.OrdinalIgnoreCase);
+        if (!sceneOk) continue;
+
+        // steps 비어 있으면 그 씬 전체 허용, 아니면 step이 하나라도 일치해야 함
+        if (rule.steps == null || rule.steps.Count == 0) return true;
+        if (rule.steps.Exists(s => string.Equals(s, step, StringComparison.OrdinalIgnoreCase))) return true;
+    }
+    return false;
+}
+```
+
+</details>
+
 ## 3. 개발 툴
 
 기획·사운드·QA가 프로그래머를 기다리지 않고 직접 확인·수정할 수 있게 만든 도구입니다.
@@ -493,7 +533,7 @@ private void OnLine(Subtitle subtitle)
 
 ## 전시 이력
 
-5개국 30회 이상 전시했습니다.
+5개국 30회 이상 전시했습니다. BIC·G-STAR 현장에서는 진행이 막히거나 해상도가 깨지는 문제를 노트북으로 바로 수정·재빌드하거나 설정을 바꿔 대응했습니다.
 
 <div class="expo">
 <div class="expo-r"><div class="expo-k">일본</div><div class="expo-chips"><span class="chip">도쿄게임쇼<span class="y">24 · 25 · 26</span> · Selected Indie 80</span><span class="chip">BitSummit<span class="y">24 · 26</span></span><span class="chip">Tokyo Indie Games Summit<span class="y">25</span></span></div></div>
