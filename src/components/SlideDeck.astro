@@ -53,13 +53,93 @@ const home = asset('/') ?? '/';
   document.addEventListener('click', (e) => { if (!toc.contains(e.target as Node)) { toc.classList.remove('open'); tocBtn.setAttribute('aria-expanded', 'false'); } });
   tocLinks.forEach((a) => a.addEventListener('click', () => toc.classList.remove('open')));
 
-  // 키보드: ← → 로 이전/다음 장
+  // ── 화면에 맞춰 확대: 장마다 가로·세로에 꽉 차도록 (최대 1.6배) ──
+  const TOP = 56;
+  const narrow = () => matchMedia('(max-width: 960px)').matches;
+  function fit() {
+    slides.forEach((s) => { (s.firstElementChild as HTMLElement).style.setProperty('--z', '1'); });
+    if (narrow()) return;
+    const availH = window.innerHeight - TOP - 56 - 24;
+    slides.forEach((s) => {
+      const w = s.firstElementChild as HTMLElement;
+      const r = w.getBoundingClientRect();
+      const byW = (window.innerWidth - 80) / Math.max(1, r.width);
+      const byH = availH / Math.max(1, r.height);
+      let z = Math.max(1, Math.min(1.6, byW, byH));
+      w.style.setProperty('--z', z.toFixed(3));
+      // 확대하면 줄바꿈이 달라져 높이가 변하므로, 넘치면 몇 번 줄여서 맞춤
+      for (let k = 0; k < 4 && z > 1; k++) {
+        const h = w.getBoundingClientRect().height;
+        if (h <= availH && w.scrollWidth <= window.innerWidth) break;
+        z = Math.max(1, z * Math.min(availH / h, 0.97));
+        w.style.setProperty('--z', z.toFixed(3));
+      }
+    });
+    // 장마다 글자 크기가 너무 달라 보이지 않게, 가장 작은 배율의 1.15배까지만
+    const zs = slides.map((s) => parseFloat((s.firstElementChild as HTMLElement).style.getPropertyValue('--z')) || 1);
+    const cap = Math.min(...zs) * 1.15;
+    slides.forEach((s, i) => { if (zs[i] > cap) (s.firstElementChild as HTMLElement).style.setProperty('--z', cap.toFixed(3)); });
+  }
+  let rt = 0;
+  // 펼친 코드 접기는 다시 계산하지 않음 (장이 길어지면 그 장 안에서만 스크롤)
+  let fitted = false;
+  const refit = () => { const i = current(); fit(); if (fitted) window.scrollTo({ top: slides[i].offsetTop - TOP }); fitted = true; update(); };
+  window.addEventListener('load', refit);
+  // 이미지가 늦게 들어와 장 높이가 바뀌면 다시 맞춤
+  document.querySelectorAll<HTMLImageElement>('.ks img').forEach((im) => { if (!im.complete) im.addEventListener('load', () => { clearTimeout(rt); rt = window.setTimeout(refit, 120); }, { once: true }); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(refit, 150); });
+  fit();
+
+  // ── 한 번 굴리면 한 장씩 (←/→ 키와 같은 동작) ──
+  function current() {
+    const y = TOP + 8;
+    let cur = 0;
+    slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= y + 2) cur = i; });
+    return cur;
+  }
+  let busyUntil = 0;
+  function go(i: number) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    busyUntil = Date.now() + 700;
+    window.scrollTo({ top: slides[i].offsetTop - TOP, behavior: 'smooth' });
+    setActive(i);
+  }
+  let lastWheel = 0;
+  let gestureUsed = false;
+  window.addEventListener('wheel', (e) => {
+    if (narrow() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const dir = Math.sign(e.deltaY);
+    if (!dir) return;
+    // 펼친 코드 안에서는 코드부터 스크롤
+    const pre = (e.target as HTMLElement).closest?.('pre');
+    if (pre && pre.scrollHeight > pre.clientHeight + 1) {
+      const atEnd = dir > 0 ? pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 1 : pre.scrollTop <= 0;
+      if (!atEnd) return;
+    }
+    // 화면보다 긴 장(코드를 펼친 경우 등)은 그 장의 끝까지는 평소처럼 스크롤
+    const s = slides[current()];
+    const r = s.getBoundingClientRect();
+    if (dir > 0 && r.bottom > window.innerHeight + 4) return;
+    if (dir < 0 && r.top < TOP - 4) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lastWheel > 180) gestureUsed = false; // 잠깐 멈췄다 굴리면 새 동작
+    lastWheel = now;
+    if (gestureUsed || now < busyUntil) return; // 트랙패드 관성 스크롤은 한 장으로 묶음
+    gestureUsed = true;
+    go(current() + dir);
+  }, { passive: false });
+
+  // 키보드: ← → ↑ ↓ PageUp/PageDown 스페이스
   document.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLElement && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const cur = dots.findIndex((d) => d.classList.contains('on'));
-    const next = Math.max(0, Math.min(slides.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
-    slides[next].scrollIntoView({ behavior: 'smooth' });
+    if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key);
+    const prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+    if (!next && !prev) return;
+    if (narrow() && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === ' ')) return;
+    e.preventDefault();
+    if (Date.now() < busyUntil) return;
+    go(current() + (next ? 1 : -1));
   });
 
   // 테마

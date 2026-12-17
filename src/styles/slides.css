@@ -160,7 +160,7 @@
 /* 주황 배경 위 글자는 항상 흰색 */
 .ks .btn, .ks .dot.on, .ks .bar .b { color: #fff; }
 .ks .ks-cover .btn.ghost { color: var(--text); }
-.ks .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.ks .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
 
 /* 상단 바 · 오른쪽 점 목차 */
 .ks-top { position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; font-size: 14px;
@@ -181,7 +181,7 @@
 .ks-dots a.on i { background: var(--accent); width: 10px; height: 10px; }
 .ks-dots span { position: absolute; right: 20px; white-space: nowrap; background: var(--text); color: var(--bg); padding: 3px 8px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .ks-dots a:hover span { opacity: 1; }
-html:has(.ks) { scroll-snap-type: y proximity; scroll-padding-top: 56px; }
+html:has(.ks) { scroll-padding-top: 56px; }
 
 /* 반응형: 좁은 화면에서는 한 장이 길어져도 자연스럽게 이어 보기 */
 @media (max-width: 960px) {
@@ -192,7 +192,6 @@ html:has(.ks) { scroll-snap-type: y proximity; scroll-padding-top: 56px; }
   .ks .g4 { grid-template-columns: 1fr; }
   .ks .ks-cover h1 { font-size: 64px; }
   .ks-dots { display: none; }
-  html:has(.ks) { scroll-snap-type: none; }
 }
 @media (max-width: 640px) {
   .ks .tri, .ks .cards, .ks .tools, .ks .pfn { grid-template-columns: 1fr; }
@@ -212,3 +211,9 @@ html:has(.ks) { scroll-snap-type: y proximity; scroll-padding-top: 56px; }
 .ks .btn { border: 1px solid var(--accent); background: var(--accent); }
 .ks .btn:hover { opacity: .9; }
 .ks .ks-cover .btn.ghost { border-color: var(--border); background: transparent; }
+
+/* 화면 크기에 맞춰 각 장을 확대 (--z 는 SlideDeck 스크립트가 계산) */
+.ks .slide { padding: 24px 0 32px; }
+.ks .slide > .wrap { zoom: var(--z, 1); }
+@media (max-width: 960px) { .ks .slide > .wrap { zoom: 1; } }
+main.ks { max-width: none; padding-inline: 0; margin: 0; }
