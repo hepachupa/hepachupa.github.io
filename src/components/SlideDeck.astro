@@ -1,0 +1,71 @@
+---
+// 프로젝트 상세 — 슬라이드형 페이지 공통 틀
+// html: 각 장(<section class="slide" id="s1">…)이 들어 있는 HTML, items: 목차 [번호, 제목]
+import { asset } from '../lib/util';
+import '../styles/main.css';
+import '../styles/slides.css';
+interface Props { title: string; html: string; items: [string, string][] }
+const { title, html, items } = Astro.props;
+const body = html.replaceAll('src="images/', `src="${asset('/images/')}`);
+const home = asset('/') ?? '/';
+---
+<header class="ks-top">
+  <a href={home}>← 메인으로</a>
+  <b>{title}</b>
+  <div class="r">
+    <button type="button" id="ks-toc-btn" aria-expanded="false">목차 ☰</button>
+    <button type="button" id="theme-btn" aria-label="테마 전환"><span class="sun">☀</span><span class="moon">☾</span></button>
+  </div>
+  <span class="ks-prog" id="ks-prog"></span>
+</header>
+<nav class="ks-toc" id="ks-toc" aria-label="목차">
+  {items.map(([n, t], i) => <a href={`#s${i + 1}`}><i>{n}</i>{t}</a>)}
+</nav>
+<nav class="ks-dots" aria-label="장 이동">
+  {items.map(([n, t], i) => <a href={`#s${i + 1}`} class:list={{ on: i === 0 }}><i></i><span>{n} {t}</span></a>)}
+</nav>
+<main class="ks"><Fragment set:html={body} /></main>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>('.ks .slide')];
+  const dots = [...document.querySelectorAll<HTMLAnchorElement>('.ks-dots a')];
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.ks-toc a')];
+  const prog = document.getElementById('ks-prog')!;
+  const toc = document.getElementById('ks-toc')!;
+  const tocBtn = document.getElementById('ks-toc-btn')!;
+  const setActive = (i: number) => {
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    tocLinks.forEach((d, k) => d.classList.toggle('on', k === i));
+    prog.style.width = `${((i + 1) / slides.length) * 100}%`;
+  };
+  const update = () => {
+    const mid = window.innerHeight * 0.4;
+    let cur = 0;
+    slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    setActive(cur);
+  };
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+  update();
+
+  // 목차 열기/닫기
+  tocBtn.addEventListener('click', (e) => { e.stopPropagation(); const o = toc.classList.toggle('open'); tocBtn.setAttribute('aria-expanded', String(o)); });
+  document.addEventListener('click', (e) => { if (!toc.contains(e.target as Node)) { toc.classList.remove('open'); tocBtn.setAttribute('aria-expanded', 'false'); } });
+  tocLinks.forEach((a) => a.addEventListener('click', () => toc.classList.remove('open')));
+
+  // 키보드: ← → 로 이전/다음 장
+  document.addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLElement && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const cur = dots.findIndex((d) => d.classList.contains('on'));
+    const next = Math.max(0, Math.min(slides.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    slides[next].scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // 테마
+  document.getElementById('theme-btn')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>

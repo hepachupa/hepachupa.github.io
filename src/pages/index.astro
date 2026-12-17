@@ -78,8 +78,9 @@ const updated = `${now.getFullYear()}년 ${now.getMonth() + 1}월`;
         {projects.map((x) => {
           const d = x.data;
           const tags = d.card_tags.length ? d.card_tags : d.tags;
+          const Tag = d.page ? 'a' : 'button';
           return (
-            <button type="button" class="m-card" data-open={x.uid}>
+            <Tag class="m-card" {...(d.page ? { href: asset(d.page) } : { type: 'button', 'data-open': x.uid })}>
               <div class="m-thumb">
                 {d.thumbnail && <img src={asset(d.thumbnail)} alt="" loading="lazy" decoding="async" style={x.id === 'killa' ? 'object-position:30% center' : undefined} />}
                 {d.badge && <span class="m-badge">{d.badge}</span>}
@@ -91,7 +92,7 @@ const updated = `${now.getFullYear()}년 ${now.getMonth() + 1}월`;
                 {tags.length > 0 && <ul class="m-tags">{tags.map((t: string) => <li>{t}</li>)}</ul>}
                 <span class="m-more">자세히 보기 →</span>
               </div>
-            </button>
+            </Tag>
           );
         })}
       </div>

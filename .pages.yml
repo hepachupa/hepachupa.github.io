@@ -66,6 +66,7 @@ content:
       - { name: ongoing, label: 진행 중, type: boolean }
       - { name: featured, label: 대표 프로젝트로 크게 노출, type: boolean }
       - { name: order, label: 메인 카드 순서 (작을수록 앞), type: number }
+      - { name: page, label: 슬라이드형 상세 페이지 주소 (예 /killa/ — 비우면 기존 상세 창), type: string }
       - { name: badge, label: 메인 카드 배지 (예 대표 프로젝트), type: string }
       - { name: card_team, label: 메인 카드 팀 표기 (예 검귤단), type: string }
       - { name: card_text, label: 메인 카드 설명 (게임 개요 + 담당), type: text }

@@ -47,6 +47,7 @@ const item = z.object({
   card_tags: z.array(z.string()).optional().nullable().transform((v) => (v ?? []).filter(Boolean)),
   badge: optStr,
   order: z.number().optional().nullable().transform((v) => v ?? 99),
+  page: optStr, // 프로젝트: 슬라이드형 상세 페이지 주소 (예 /killa/) — 있으면 카드가 이 페이지로 이동
   short: optStr, // 수상: 메인 목록에 표시할 짧은 이름
 });
 

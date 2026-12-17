@@ -37,7 +37,7 @@ main.home { max-width: 1200px; padding-inline: 48px; }
 
 /* 프로젝트 카드 */
 .m-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.m-card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; background: var(--surface); border-radius: 8px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.m-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; background: var(--surface); border-radius: 8px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
 .m-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .m-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); }
 .m-thumb img { width: 100%; height: 100%; object-fit: cover; }

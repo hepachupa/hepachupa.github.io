@@ -1,0 +1,11 @@
+---
+// KILLA 상세 — 슬라이드형 페이지. 각 장 내용은 src/slides/killa.html 에서 수정
+import Base from '../layouts/Base.astro';
+import SlideDeck from '../components/SlideDeck.astro';
+import html from '../slides/killa.html?raw';
+
+const items: [string, string][] = [["01", "개요"], ["02", "런타임 구조"], ["03", "UI·아웃게임"], ["04", "플레이 화면 — 기믹"], ["05", "플레이 화면 — UI·퍼즐"], ["06", "최적화 — 시작 시 멈춤"], ["07", "최적화 — Profiler 전후"], ["08", "최적화 — 설치 용량"], ["09", "QA 자동화 — 설계"], ["10", "QA 자동화 — 커밋 제외"], ["11", "회차 구조 개편"], ["12", "개발 툴"]];
+---
+<Base>
+  <SlideDeck title="KILLA" html={html} items={items} />
+</Base>

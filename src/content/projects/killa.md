@@ -32,6 +32,7 @@ links:
   - label: "기사: BIC 2026 토에이 게임즈 부스 출전 (인벤)"
     url: https://www.inven.co.kr/webzine/news/?news=319595
 order: 1
+page: /killa/
 badge: 대표 프로젝트
 card_team: 검귤단
 card_text: 추리 스토리 어드벤처 게임. 팀의 유일한 프로그래머로 모든 코드를 쓰고, TOEI Games 퍼블리싱 이후 출시까지 맡았습니다.
