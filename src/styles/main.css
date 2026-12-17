@@ -1,0 +1,102 @@
+/* ───────── 메인 화면 (PDF 포트폴리오 스타일) ─────────
+   색은 global.css 토큰을 그대로 써서 라이트/다크 모두 대응
+   (라이트: 카드 흰색 / 다크: 카드 어두운 회색) */
+main.home { max-width: 1200px; padding-inline: 48px; }
+.home section { scroll-margin-top: 72px; }
+
+/* 첫 화면 */
+.m-hero { padding: 64px 0 40px; }
+.m-eyebrow { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.m-eyebrow span:first-child { color: var(--accent-text); font-weight: 700; }
+.m-hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.18; font-weight: 900; margin: 0 0 56px; white-space: pre-line; letter-spacing: -0.02em; }
+.m-who { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.m-name { font-size: 28px; font-weight: 900; }
+.m-contacts { display: flex; gap: 48px; flex-wrap: wrap; font-size: 14px; }
+.m-contacts a { text-decoration: none; }
+.m-contacts a:hover { color: var(--accent-text); }
+.m-contacts small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+
+.m-sec { padding: 56px 0; }
+#intro { padding-top: 100px; }
+#awards, #exhibitions, #activities { padding-top: 110px; }
+.m-h2 { font-size: 40px; font-weight: 900; margin: 0 0 32px; letter-spacing: -0.02em; }
+.m-note { color: var(--muted); font-size: 15px; margin: -24px 0 40px; }
+
+/* 소개 */
+.m-strengths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.m-num { font-size: 44px; font-weight: 900; color: var(--accent-text); line-height: 1; }
+.m-strengths h3 { font-size: 18px; margin: 14px 0 10px; }
+.m-strengths p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.75; }
+.m-facts { display: grid; grid-template-columns: 260px 1fr; gap: 48px; margin-top: 52px; font-size: 14px; }
+.m-facts h4 { margin: 0 0 10px; color: var(--accent-text); font-size: 13px; }
+.m-facts > div > b { display: block; }
+.m-facts > div > span { color: var(--muted); }
+.m-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 32px; }
+.m-skills b { display: block; font-size: 13px; margin-bottom: 3px; }
+.m-skills span { color: var(--muted); font-size: 13.5px; }
+
+/* 프로젝트 카드 */
+.m-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.m-card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; background: var(--surface); border-radius: 8px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.m-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.m-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.m-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.m-badge { position: absolute; top: 14px; right: 14px; background: rgb(0 0 0 / .6); color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
+.m-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; width: 100%; }
+.m-meta { font-size: 12px; color: var(--muted); }
+.m-body h3 { margin: 6px 0; font-size: 26px; }
+.m-body p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.m-tags { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 4px; }
+.m-tags li { font-size: 12px; color: var(--muted); background: var(--bg); border-radius: 4px; padding: 2px 8px; }
+.m-more { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+
+/* 수상 */
+.m-years { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.m-years h4 { color: var(--accent-text); font-size: 26px; margin: 0 0 12px; font-weight: 900; }
+.m-years p { margin: 0 0 7px; font-size: 13.5px; line-height: 1.5; }
+.m-years p b { color: var(--muted); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+/* 전시 */
+.m-er { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: center; padding: 12px 0; }
+.m-ek { font-size: 18px; font-weight: 900; }
+.m-ec { display: flex; flex-wrap: wrap; gap: 10px; }
+.m-ec span { background: var(--surface); border-radius: 999px; padding: 10px 20px; font-size: 16px; font-weight: 700; }
+.m-ec i { font-style: normal; color: var(--accent-text); margin-left: 8px; }
+.m-ec em { font-style: normal; color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+
+/* 대외활동 */
+.m-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.m-acts > div { background: var(--surface); border-radius: 8px; padding: 30px 28px; }
+.m-ak { font-size: 13px; color: var(--accent-text); font-weight: 700; }
+.m-acts h3 { font-size: 26px; margin: 10px 0 4px; font-weight: 900; }
+.m-ao { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.m-acts p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* 맺음말 */
+.m-end { padding: 90px 0 40px; }
+.m-end h2 { font-size: 44px; font-weight: 900; margin: 0 0 10px; }
+.m-end p { color: var(--muted); margin: 0; }
+
+/* 반응형 */
+@media (max-width: 960px) {
+  main.home { padding-inline: 24px; }
+  .m-strengths { grid-template-columns: 1fr 1fr; }
+  .m-years { grid-template-columns: 1fr 1fr; }
+  .m-acts { grid-template-columns: 1fr; }
+  .m-facts { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 640px) {
+  main.home { padding-inline: 20px; }
+  .m-strengths, .m-projects, .m-years { grid-template-columns: 1fr; }
+  .m-skills { grid-template-columns: 1fr 1fr; }
+  .m-contacts { gap: 20px; }
+  .m-er { grid-template-columns: 1fr; gap: 8px; }
+  .m-ec span { font-size: 14px; padding: 8px 14px; }
+  .m-h2 { font-size: 32px; }
+}
+
+/* 인쇄(PDF): 메인 화면 카드는 그대로, 호버 효과 제거 */
+@media print {
+  .m-card { break-inside: avoid; box-shadow: none !important; transform: none !important; }
+  .m-acts > div, .m-ec span { border: 1px solid var(--border); }
+}

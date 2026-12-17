@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상, 전시]
 thumbnail: ""
 certificate: ""
+short: "BIC 루키 서사 파이널리스트"
 ---

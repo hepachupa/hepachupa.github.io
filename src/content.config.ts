@@ -41,6 +41,13 @@ const item = z.object({
   related: optStr,
   // 대외활동
   organization: optStr,
+  // 메인 화면 카드용 (비우면 summary·tags 등으로 대신 표시)
+  card_text: optStr,
+  card_team: optStr,
+  card_tags: z.array(z.string()).optional().nullable().transform((v) => (v ?? []).filter(Boolean)),
+  badge: optStr,
+  order: z.number().optional().nullable().transform((v) => v ?? 99),
+  short: optStr, // 수상: 메인 목록에 표시할 짧은 이름
 });
 
 const loader = (dir: string) => glob({ pattern: '**/*.md', base: `./src/content/${dir}` });

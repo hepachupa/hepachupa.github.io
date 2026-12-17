@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 지원사업]
 thumbnail: ""
 certificate: ""
+short: "한콘진 게임기획 지원 선정"
 ---

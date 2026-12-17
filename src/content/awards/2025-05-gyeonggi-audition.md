@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상]
 thumbnail: ""
 certificate: ""
+short: "경기게임오디션 결선 2위"
 ---

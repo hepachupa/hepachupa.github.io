@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상]
 thumbnail: ""
 certificate: ""
+short: "인디크래프트 챌린저 Top 3"
 ---

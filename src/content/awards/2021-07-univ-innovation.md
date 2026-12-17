@@ -8,4 +8,5 @@ related: luru-chichi
 tags: [루루와 치치, 수상, 사회공헌]
 thumbnail: ""
 certificate: ""
+hidden: true
 ---

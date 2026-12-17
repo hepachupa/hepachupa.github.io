@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상]
 thumbnail: ""
 certificate: ""
+short: "GAME AiCON BEST VISUAL"
 ---

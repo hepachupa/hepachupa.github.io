@@ -25,6 +25,27 @@ content:
       - { name: seo_description, label: 링크 미리보기 설명, type: text }
       - { name: og_image, label: 링크 미리보기 이미지 (1200x630), type: image }
       - { name: umami_website_id, label: Umami 방문 분석 ID (선택), type: string }
+      # ── 메인 화면 (PDF 스타일) ──
+      - { name: portfolio_url, label: 포트폴리오 주소 (첫 화면 연락처), type: string }
+      - name: strengths
+        label: 소개 — 강점 (4개 권장)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: text, label: 설명, type: text }
+      - { name: school, label: 학교·학과, type: string }
+      - { name: school_period, label: 재학 기간, type: string }
+      - name: skill_groups
+        label: 기술 (분류별)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 분류, type: string }
+          - { name: items, label: 기술 (쉼표로 구분), type: string }
+      - { name: awards_note, label: 수상 제목 아래 문구, type: string }
+      - { name: closing_title, label: 맺음말 제목, type: string }
+      - { name: closing_text, label: 맺음말 문구, type: string }
 
   # ───────────── 프로젝트 ─────────────
   - name: projects
@@ -44,6 +65,11 @@ content:
       - { name: end, label: 종료일 (비우면 단일 날짜), type: date }
       - { name: ongoing, label: 진행 중, type: boolean }
       - { name: featured, label: 대표 프로젝트로 크게 노출, type: boolean }
+      - { name: order, label: 메인 카드 순서 (작을수록 앞), type: number }
+      - { name: badge, label: 메인 카드 배지 (예 대표 프로젝트), type: string }
+      - { name: card_team, label: 메인 카드 팀 표기 (예 검귤단), type: string }
+      - { name: card_text, label: 메인 카드 설명 (게임 개요 + 담당), type: text }
+      - { name: card_tags, label: 메인 카드 키워드, type: string, list: true }
       - { name: hidden, label: 숨기기 (지원처에 따라 잠시 감출 때), type: boolean }
       - { name: role, label: 내 역할, type: string }
       - { name: team, label: 팀 구성 (예 "검귤단 5인"), type: string }
@@ -90,6 +116,7 @@ content:
       - { name: start, label: 수상일, type: date, required: true }
       - { name: organizer, label: 주최/주관, type: string }
       - { name: result, label: 결과 (대상, 우수상 등), type: string }
+      - { name: short, label: 메인 목록 표기 (짧은 이름), type: string }
       - { name: related, label: 관련 프로젝트 파일명 (예 killa), type: string }
       - { name: tags, label: 태그, type: string, list: true }
       - { name: thumbnail, label: 썸네일, type: image }
@@ -122,6 +149,7 @@ content:
       - { name: ongoing, label: 진행 중, type: boolean }
       - { name: hide_dates, label: 기간 표시 안 함 (시작일은 정렬용), type: boolean }
       - { name: organization, label: 기관/단체, type: string }
+      - { name: order, label: 메인 카드 순서 (작을수록 앞), type: number }
       - { name: role, label: 역할, type: string }
       - { name: related, label: 관련 프로젝트 파일명 (예 killa), type: string }
       - { name: tags, label: 태그, type: string, list: true }
@@ -136,3 +164,24 @@ content:
           - { name: label, label: 버튼 이름, type: string }
           - { name: url, label: 주소, type: string }
       - { name: body, label: 상세 설명, type: rich-text }
+
+  # ───────────── 전시 (메인 화면) ─────────────
+  - name: exhibitions
+    label: 전시
+    type: file
+    path: src/data/exhibitions.json
+    fields:
+      - name: groups
+        label: 나라별 전시
+        type: object
+        list: true
+        fields:
+          - { name: country, label: 나라, type: string }
+          - name: items
+            label: 행사
+            type: object
+            list: true
+            fields:
+              - { name: name, label: 행사 이름, type: string }
+              - { name: years, label: 연도 (예 24 · 25), type: string }
+              - { name: note, label: 부가 설명 (예 Indie Arena Booth), type: string }

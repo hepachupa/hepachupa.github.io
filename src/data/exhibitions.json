@@ -1,0 +1,144 @@
+{
+  "groups": [
+    {
+      "country": "국내",
+      "items": [
+        {
+          "name": "G-STAR",
+          "years": "23 · 24 · 26",
+          "note": "Indie Showcase"
+        },
+        {
+          "name": "BIC",
+          "years": "23 · 26",
+          "note": ""
+        },
+        {
+          "name": "PlayX4",
+          "years": "24 · 25",
+          "note": "Indie Arcade"
+        },
+        {
+          "name": "버닝비버",
+          "years": "23 · 24 · 25",
+          "note": ""
+        },
+        {
+          "name": "GXG",
+          "years": "",
+          "note": ""
+        },
+        {
+          "name": "GLS",
+          "years": "24",
+          "note": ""
+        },
+        {
+          "name": "GAME AiCON",
+          "years": "",
+          "note": ""
+        },
+        {
+          "name": "Unite Seoul",
+          "years": "26",
+          "note": ""
+        },
+        {
+          "name": "서울 팝콘",
+          "years": "",
+          "note": ""
+        },
+        {
+          "name": "일러스타 페스 4",
+          "years": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "일본",
+      "items": [
+        {
+          "name": "도쿄게임쇼",
+          "years": "24 · 25 · 26",
+          "note": "Selected Indie 80"
+        },
+        {
+          "name": "BitSummit",
+          "years": "24 · 26",
+          "note": "Drift"
+        },
+        {
+          "name": "Tokyo Indie Games Summit",
+          "years": "25",
+          "note": ""
+        },
+        {
+          "name": "Tokyo Game Dungeon 8",
+          "years": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "대만",
+      "items": [
+        {
+          "name": "Taipei Game Show",
+          "years": "24 · 25 · 26",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "중국",
+      "items": [
+        {
+          "name": "WePlay Expo",
+          "years": "25 · 26",
+          "note": ""
+        },
+        {
+          "name": "UGDAP",
+          "years": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "독일",
+      "items": [
+        {
+          "name": "gamescom",
+          "years": "24",
+          "note": "Indie Arena Booth"
+        },
+        {
+          "name": "ANIMAGIC",
+          "years": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "호주",
+      "items": [
+        {
+          "name": "SXSW Sydney",
+          "years": "25",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "country": "미국",
+      "items": [
+        {
+          "name": "LA COMIC-CON",
+          "years": "",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상]
 thumbnail: ""
 certificate: ""
+short: "지스타 인디 어워즈 Best Narrative"
 ---

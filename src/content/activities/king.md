@@ -1,13 +1,14 @@
 ---
-title: KING (이화여대 게임개발동아리)
-summary: 교내 게임개발동아리에서 각종 세미나 진행·참여.
+title: KING
+summary: '세미나 진행·참여 — "KILLA 개발기: 인디게임 기획, 개발 그리고 출시까지"'
 start: 2022-01-01
 end: 2023-12-31
-organization: 이화여자대학교 게임개발동아리 KING
+organization: 이화여대 게임개발동아리
 role: ""
 related: ""
 tags: [동아리, 세미나]
 highlights: []
+order: 3
 ---
 
 ## 세미나

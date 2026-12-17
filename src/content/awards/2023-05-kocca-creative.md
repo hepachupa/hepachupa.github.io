@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 지원사업]
 thumbnail: ""
 certificate: ""
+short: "한콘진 창의인재육성 우수프로젝트"
 ---

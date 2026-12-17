@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상, 지원사업]
 thumbnail: ""
 certificate: ""
+short: "경기게임오디션 특별 후속지원 1등"
 ---

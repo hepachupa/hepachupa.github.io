@@ -8,4 +8,5 @@ related: killa
 tags: [KILLA, 수상, 전시]
 thumbnail: ""
 certificate: ""
+short: "올해의 버닝비버"
 ---
