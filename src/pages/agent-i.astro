@@ -1,0 +1,11 @@
+---
+// Agent.I 상세 — 슬라이드형 페이지. 각 장 내용은 src/slides/agent-i.html 에서 수정
+import Base from '../layouts/Base.astro';
+import SlideDeck from '../components/SlideDeck.astro';
+import html from '../slides/agent-i.html?raw';
+
+const items: [string, string][] = [["01", "개요"], ["02", "클라이언트 설계 — LLM이 판단할 수 있게"], ["03", "클라이언트 설계 — LLM을 기다리지 않게"], ["04", "텍스트를 행동으로"]];
+---
+<Base>
+  <SlideDeck title="Agent.I" html={html} items={items} />
+</Base>

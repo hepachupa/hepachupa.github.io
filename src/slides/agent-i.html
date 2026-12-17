@@ -1,0 +1,69 @@
+<section class="slide" id="s1"><div class="wrap"><div class="sh"><span></span><span>01 / 04</span></div><div class="sc"><div class="ks-cover"><div class="t"><div class="kicker">PROJECT 02</div><h1>Agent.I</h1><p class="d">NPC 14명이 LLM으로 스스로 판단하고 움직이는 마을.<br>NPC의 행동이 승패를 가르는 사회 시뮬레이션입니다.</p>
+<div class="meta"><div><b>기간</b>2023.09 – 2024.07</div><div><b>역할</b>클라이언트 (Perceive·Act, NPC 이동·대화 연출, 맵)</div><div><b>팀</b>이화여대 캡스톤</div></div>
+<div class="chips"><span>Unity</span><span>C#</span><span>NavMesh</span><span>Behavior Tree</span><span>LLM 서버 연동</span><span>JSON</span></div>
+<a class="btn" href="https://youtu.be/wx33X7C4dhs" target="_blank" rel="noopener">YouTube 플레이 영상 ↗</a> <a class="btn ghost" href="https://github.com/hepachupa/Frontend_Demo" target="_blank" rel="noopener">GitHub (클라이언트) ↗</a></div><img decoding="async" alt="" src="images/agent-i.webp"></div></div></div></section>
+<section class="slide" id="s2"><div class="wrap"><div class="sh"><span></span><span>02 / 04</span></div><div class="sc"><h2 class="s">3-2 클라이언트 설계</h2><h3 class="s">LLM이 판단할 수 있게</h3><p class="lead"></p><div class="split"><div class="pss"><div class="ps"><div class="ps-h"><span class="ps-dot"></span><b>01</b><h4>구조 전환</h4></div><p><em>문제</em>미리 짠 루틴만으로는 NPC가 스스로 판단하지 못함</p><p><em class="on">해결</em>Behavior Tree 루틴을 LLM 실시간 결정으로 교체, 루틴은 대기 중 기본 행동으로</p></div><div class="ps"><div class="ps-h"><span class="ps-dot"></span><b>02</b><h4>Perceive</h4></div><p><em>문제</em>LLM이 판단하려면 주변 상황 정보가 필요</p><p><em class="on">해결</em>1초마다 36방향 레이캐스트로 근처 NPC를 감지해 서버 형식 JSON으로 전송</p></div></div><img decoding="async" alt="" src="images/agent-i-perceive.webp"></div></div></div></section>
+<section class="slide" id="s3"><div class="wrap"><div class="sh"><span></span><span>03 / 04</span></div><div class="sc"><h2 class="s">3-2 클라이언트 설계</h2><h3 class="s">LLM을 기다리지 않게</h3><p class="lead"></p><div class="split"><div class="pss"><div class="ps"><div class="ps-h"><span class="ps-dot"></span><b>03</b><h4>지연 감추기</h4></div><p><em>문제</em>LLM 응답에 수 초가 걸림</p><p><em class="on">해결</em>대기 중 루틴 이동과 이모지 말풍선으로 생각하는 모습을 연출</p></div><div class="ps"><div class="ps-h"><span class="ps-dot"></span><b>04</b><h4>병렬 개발</h4></div><p><em>문제</em>서버가 완성되기 전에는 연동 테스트 불가</p><p><em class="on">해결</em>서버와 JSON 프로토콜(입출력 형식)을 먼저 정의하고 로컬 목업으로 클라이언트를 개발</p></div></div><img decoding="async" alt="" src="images/agent-i-npc-talk.webp"></div></div></div></section>
+<section class="slide" id="s4"><div class="wrap"><div class="sh"><span></span><span>04 / 04</span></div><div class="sc"><h2 class="s">3-3 텍스트를 행동으로</h2><p class="lead">서버의 LLM은 텍스트만 돌려줍니다. 태그를 파싱해 대화와 이동으로 나눕니다.</p><div class="code"><i class="cm">// GameManager (발췌): &quot;&lt;persona&gt; 오화가&quot; → 대화 / &quot;&lt;location&gt; 교회&quot; → 이동</i>
+(<b class="kw">string</b> tag, <b class="kw">string</b> content) = ExtractTagAndContent(personaList[npcIndex].ActAddress);
+<b class="kw">if</b> (tag == <i class="st">&quot;persona&quot;</i>)
+{
+    <i class="cm">// 두 이름을 정렬한 키로, A→B와 B→A를 같은 대화로 취급</i>
+    <b class="kw">string</b> first  = me.CompareTo(content) &lt; 0 ? me : content;
+    <b class="kw">string</b> second = me.CompareTo(content) &lt; 0 ? content : me;
+    <b class="kw">string</b> conversationPair = <i class="st">$&quot;{first}-{second}&quot;</i>;
+    <b class="kw">if</b> (!conversationPairs.Contains(conversationPair))
+    {
+        conversationPairs.Add(conversationPair);
+        chatManager.LoadDialogue(personaList[npcIndex].Chat, npcIndex, otherNpcIndex);
+    }
+}
+<b class="kw">else</b> <b class="kw">if</b> (tag == <i class="st">&quot;location&quot;</i>) { NPC[npcIndex].locationTag = <b class="kw">true</b>; AddLocation(content, npcIndex); }</div><div class="cfs"><details class="cf"><summary>코드 보기 — GameManager (행동 문자열 해석 전체)</summary><pre><i class="cm">// 1) 행동 문자열에서 태그와 내용을 분리</i>
+<i class="cm">//    &quot;&lt;persona&gt; 오화가&quot; → (&quot;persona&quot;, &quot;오화가&quot;) / &quot;&lt;location&gt; 교회&quot; → (&quot;location&quot;, &quot;교회&quot;)</i>
+<b class="kw">private</b> (<b class="kw">string</b> tag, <b class="kw">string</b> content) ExtractTagAndContent(<b class="kw">string</b> input)
+{
+    <b class="kw">string</b> pattern = <i class="st">@&quot;&lt;(persona|location)&gt;\s*([^&lt;]*)&quot;</i>;
+    Match match = Regex.Match(input, pattern);
+    <b class="kw">if</b> (match.Success)
+        <b class="kw">return</b> (match.Groups[1].Value.Trim(), match.Groups[2].Value.Trim());
+    <b class="kw">return</b> (<b class="kw">null</b>, <b class="kw">null</b>);
+}
+
+<i class="cm">// 2) 태그에 따라 대화 또는 이동으로 분기 (applyMovement 중)</i>
+(<b class="kw">string</b> tag, <b class="kw">string</b> content) = ExtractTagAndContent(personaList[npcIndex].ActAddress);
+<b class="kw">if</b> (tag == <i class="st">&quot;persona&quot;</i>)
+{
+    otherNpcIndex = FindNPCIndex(content);
+    NPC[npcIndex].isWaiting = <b class="kw">true</b>;
+    NPC[otherNpcIndex].isWaiting = <b class="kw">true</b>;
+
+    <i class="cm">// 두 이름을 정렬해 키를 만들어, A→B와 B→A를 같은 대화로 취급</i>
+    <b class="kw">string</b> me = NPC[npcIndex].gameObject.name;
+    <b class="kw">string</b> first  = me.CompareTo(content) &lt; 0 ? me : content;
+    <b class="kw">string</b> second = me.CompareTo(content) &lt; 0 ? content : me;
+    <b class="kw">string</b> conversationPair = <i class="st">$&quot;{first}-{second}&quot;</i>;
+
+    <b class="kw">if</b> (!conversationPairs.Contains(conversationPair))
+    {
+        conversationPairs.Add(conversationPair);
+        chatManager.LoadDialogue(personaList[npcIndex].Chat, npcIndex, otherNpcIndex);
+    }
+}
+<b class="kw">else</b> <b class="kw">if</b> (tag == <i class="st">&quot;location&quot;</i>)
+{
+    NPC[npcIndex].locationTag = <b class="kw">true</b>;
+    AddLocation(content, npcIndex);
+}
+
+<i class="cm">// 3) LLM이 말한 장소 이름 → 맵의 실제 위치로 연결해 이동 대기열에 추가</i>
+<b class="kw">private</b> <b class="kw">void</b> AddLocation(<b class="kw">string</b> nextLocation, <b class="kw">int</b> npcIndex)
+{
+    <b class="kw">foreach</b> (<b class="kw">var</b> nl <b class="kw">in</b> location)
+    {
+        <b class="kw">if</b> (nl.gameObject.name == nextLocation)
+        {
+            NPC[npcIndex].AddWaypoint(nl, 10); <i class="cm">// 도착 후 10초 머묾</i>
+            <b class="kw">break</b>;
+        }
+    }
+}</pre></details></div></div></div></section>

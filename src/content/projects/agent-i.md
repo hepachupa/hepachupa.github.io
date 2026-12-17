@@ -23,6 +23,7 @@ links:
   - label: GitHub (클라이언트)
     url: https://github.com/hepachupa/Frontend_Demo
 order: 2
+page: /agent-i/
 card_team: 이화여대 캡스톤
 card_text: NPC 14명이 LLM으로 스스로 판단하고 움직이는 사회 시뮬레이션 게임. 서버에서 받은 LLM 응답을 NPC의 이동·대화로 옮기는 클라이언트(지각·행동, 연출, 맵)를 맡았습니다.
 card_tags:

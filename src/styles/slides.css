@@ -217,3 +217,20 @@ html:has(.ks) { scroll-padding-top: 56px; }
 .ks .slide > .wrap { zoom: var(--z, 1); }
 @media (max-width: 960px) { .ks .slide > .wrap { zoom: 1; } }
 main.ks { max-width: none; padding-inline: 0; margin: 0; }
+
+/* 표지: 이미지 전체가 보이도록 (잘리지 않게) */
+.ks .ks-cover { grid-template-columns: 1fr 1.4fr; gap: 48px; }
+.ks .ks-cover img { aspect-ratio: auto; height: auto; object-fit: contain; }
+
+/* 문제 → 해결 목록 (Agent.I) */
+.ks .pss { position: relative; padding-left: 8px; }
+.ks .pss::before { content: ""; position: absolute; left: 13px; top: 18px; bottom: 60px; border-left: 1px solid var(--border); }
+.ks .ps { position: relative; margin-bottom: 36px; }
+.ks .ps-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.ks .ps-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; position: relative; top: -3px; }
+.ks .ps-h b { font-size: 30px; font-weight: 900; color: var(--accent-text); }
+.ks .ps-h h4 { margin: 0; font-size: 22px; }
+.ks .ps p { margin: 0 0 6px 30px; display: grid; grid-template-columns: 52px 1fr; font-size: 15px; line-height: 1.65; color: var(--text); }
+.ks .ps p em { font-style: normal; color: var(--muted); }
+.ks .ps p em.on { color: var(--accent-text); font-weight: 700; }
+.ks .split img { border-radius: 8px; }
