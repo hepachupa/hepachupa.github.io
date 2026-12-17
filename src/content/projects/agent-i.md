@@ -1,18 +1,21 @@
 ---
 title: Agent.I
-summary: Generative Agents를 적용한 Human-like NPC 14명이 스스로 생각하고 움직이는 마을에서, AI가 결정한
-  NPC의 행동이 게임의 승패를 가르는 사회 시뮬레이션 게임.
+summary: NPC 14명이 LLM으로 스스로 판단하고 움직이는 마을. NPC의 행동이 승패를 가르는 사회 시뮬레이션입니다.
 start: 2023-09-01
 end: 2024-07-01
 ongoing: false
 featured: true
 hidden: false
-role: 클라이언트 개발 — Generative Agents의 Perceive·Act 단계, NPC 이동·대화 연출, LLM 응답 지연 처리, 맵, 기획 참여
+role: 클라이언트 (Perceive·Act, NPC 이동·대화 연출, 맵)
 team: 스윗팡이크루 3인 — 프로그래머 3명 (이화여대 캡스톤 프로젝트)
 tags:
   - Unity
   - C#
   - LLM
+  - NavMesh
+  - Behavior Tree
+  - LLM 서버 연동
+  - JSON
   - OpenAI API
   - Generative Agents
   - AI NPC
@@ -27,8 +30,6 @@ links:
 ## 게임 소개
 
 AI를 섬기는 사이비 종교의 '나주교'가 자정에 집회를 엽니다. 마을 NPC 14명은 서로 대화하며 소식을 퍼뜨리고, **7명 이상이 집회에 참석하면 플레이어가 패배**합니다. 플레이어는 NPC와 자유롭게 대화하며 확산을 막아야 합니다.
-
-**기획 방향** — 대부분의 AI NPC는 말만 자유로운 챗봇에 머뭅니다. Agent.I는 **AI가 정한 NPC의 행동이 승패를 바꾸는** 구조를 목표로 했습니다.
 
 ## 1. AI 구조
 
